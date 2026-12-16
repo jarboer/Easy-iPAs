@@ -118,3 +118,10 @@ fastlane/test_output
 iOSInjectionProject/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,swift
+
+# Local settings (see .env.example)
+.env
+
+# Other
+
+.idea

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme
+   LastUpgradeVersion = "2660"
+   version = "1.7">
+   <BuildAction
+      parallelizeBuildables = "YES"
+      buildImplicitDependencies = "YES">
+      <PostActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Build IPA and save it to the vault"
+               scriptText = "# Builds an unsigned .ipa and saves it to the vault folder set in .env (see Scripts/vault-ipa.sh).&#10;# Runs in the background with a clean environment so Xcode is free right away.&#10;ENVS=(HOME=&quot;$HOME&quot; USER=&quot;$USER&quot; PATH=/usr/bin:/bin:/usr/sbin:/sbin)&#10;[ -n &quot;${DEVELOPER_DIR:-}&quot; ] &amp;&amp; ENVS+=(DEVELOPER_DIR=&quot;$DEVELOPER_DIR&quot;)&#10;[ -n &quot;${TMPDIR:-}&quot; ] &amp;&amp; ENVS+=(TMPDIR=&quot;$TMPDIR&quot;)&#10;cd &quot;$SRCROOT&quot; || exit 0&#10;nohup /usr/bin/env -i &quot;${ENVS[@]}&quot; /bin/bash Scripts/vault-ipa.sh &quot;$PRODUCT_NAME&quot; &gt;/dev/null 2&gt;&amp;1 &amp;&#10;"
+               shellToInvoke = "/bin/bash">
+               <EnvironmentBuildable>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "000000000000000100000000"
+                     BuildableName = "Easy iPAs.app"
+                     BlueprintName = "Easy iPAs"
+                     ReferencedContainer = "container:Easy iPAs.xcodeproj">
+                  </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PostActions>
+      <BuildActionEntries>
+         <BuildActionEntry
+            buildForTesting = "NO"
+            buildForRunning = "YES"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "000000000000000100000000"
+               BuildableName = "Easy iPAs.app"
+               BlueprintName = "Easy iPAs"
+               ReferencedContainer = "container:Easy iPAs.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      shouldAutocreateTestPlan = "YES">
+   </TestAction>
+   <LaunchAction
+      buildConfiguration = "Debug"
+      selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
+      selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      launchStyle = "0"
+      useCustomWorkingDirectory = "NO"
+      ignoresPersistentStateOnLaunch = "NO"
+      debugDocumentVersioning = "YES"
+      debugServiceExtension = "internal"
+      allowLocationSimulation = "YES">
+      <BuildableProductRunnable
+         runnableDebuggingMode = "0">
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "000000000000000100000000"
+            BuildableName = "Easy iPAs.app"
+            BlueprintName = "Easy iPAs"
+            ReferencedContainer = "container:Easy iPAs.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+   </LaunchAction>
+   <ProfileAction
+      buildConfiguration = "Release"
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      savedToolIdentifier = ""
+      useCustomWorkingDirectory = "NO"
+      debugDocumentVersioning = "YES">
+   </ProfileAction>
+   <AnalyzeAction
+      buildConfiguration = "Debug">
+   </AnalyzeAction>
+   <ArchiveAction
+      buildConfiguration = "Release"
+      revealArchiveInOrganizer = "YES">
+   </ArchiveAction>
+</Scheme>
