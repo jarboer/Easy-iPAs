@@ -1,13 +1,13 @@
 # Easy iPAs
 
 Xcode schemes that turn an iOS app into an unsigned `.ipa` while building,
-then allowing you to either AirDrop it to an iPhone or save it to a vault folder (a NAS or
-external drive). The app in this repo is a placeholder, so the schemes have
-something to build. The real product is the schemes, the scripts in
+allowing you to either AirDrop it to an iPhone or save it to a vault folder (a NAS or
+external drive). The app included in this repo is a placeholder, just so the schemes have
+something to build. The actual product and purpose of this repo is the schemes, the scripts in
 `Scripts/`, and a script that copies them into your other projects.
 
-The `.ipa` is unsigned, so install it with a sideloading tool such as
-SideStore or LiveContainer, not by opening it on the phone.
+Since the `.ipa` is unsigned, install it with a sideloading tool such as
+SideStore or LiveContainer.
 
 - [The schemes](#the-schemes)
 - [Setting up the vault folder](#setting-up-the-vault-folder)
