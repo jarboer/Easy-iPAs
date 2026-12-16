@@ -18,9 +18,15 @@
 
 set -uo pipefail
 
+# This project's settings. Scripts/copy-ipa-schemes.sh rewrites these lines
+# when it copies the scripts into another project.
+PROJECT="Easy iPAs.xcodeproj"   # path from the repo root
+SCHEME="Easy iPAs"
+APP_NAME="Easy iPAs"            # the built .app's name, without ".app"
+
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-WORK="$HOME/Library/Developer/Xcode/DerivedData/Easy_iPAs-AirDrop"
-LOG="$HOME/Library/Logs/Easy_iPAs-AirDrop.log"
+WORK="$HOME/Library/Developer/Xcode/DerivedData/${APP_NAME// /_}-AirDrop"
+LOG="$HOME/Library/Logs/${APP_NAME// /_}-AirDrop.log"
 AIRDROP=1
 [ "${1:-}" = "--no-airdrop" ] && AIRDROP=0
 
@@ -28,14 +34,14 @@ mkdir -p "$WORK/ipa" "$(dirname "$LOG")"
 exec > >(tee "$LOG") 2>&1
 
 notify() {
-    osascript -e "display notification \"$1\" with title \"Easy iPAs\"" >/dev/null 2>&1 || true
+    osascript -e "display notification \"$1\" with title \"$APP_NAME\"" >/dev/null 2>&1 || true
 }
 
 fail() {
     echo "❌ $1"
     notify "$1"
     osascript >/dev/null 2>&1 <<EOF
-set answer to button returned of (display dialog "$1" & return & return & "The details are in the log." with title "Easy iPAs AirDrop build" buttons {"Close", "Show Log"} default button "Show Log" with icon caution)
+set answer to button returned of (display dialog "$1" & return & return & "The details are in the log." with title "$APP_NAME AirDrop build" buttons {"Close", "Show Log"} default button "Show Log" with icon caution)
 if answer is "Show Log" then do shell script "open -a Console " & quoted form of "$LOG"
 EOF
     exit 1
@@ -45,15 +51,15 @@ cd "$REPO" || fail "Couldn't find the project folder."
 
 BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo local)"
 SHA="$(git rev-parse --short=7 HEAD 2>/dev/null || echo 0000000)"
-NAME="Easy iPAs-${BRANCH//\//-}-${SHA}-local"
+NAME="$APP_NAME-${BRANCH//\//-}-${SHA}-local"
 IPA="$WORK/ipa/$NAME.ipa"
 
 echo "▶︎ Building $NAME with $(xcodebuild -version | head -1)"
 notify "Building the iPhone app… (about a minute)"
 
 xcodebuild build \
-    -project "Easy iPAs.xcodeproj" \
-    -scheme "Easy iPAs" \
+    -project "$PROJECT" \
+    -scheme "$SCHEME" \
     -configuration Release \
     -destination 'generic/platform=iOS' \
     -derivedDataPath "$WORK/DerivedData" \
@@ -62,8 +68,8 @@ xcodebuild build \
     CODE_SIGN_IDENTITY="" \
     || fail "The iPhone build failed."
 
-APP="$WORK/DerivedData/Build/Products/Release-iphoneos/Easy iPAs.app"
-[ -d "$APP" ] || fail "The build finished but Easy iPAs.app wasn't there."
+APP="$WORK/DerivedData/Build/Products/Release-iphoneos/$APP_NAME.app"
+[ -d "$APP" ] || fail "The build finished but $APP_NAME.app wasn't there."
 
 echo "▶︎ Packaging $IPA"
 rm -rf "$WORK/ipa/"*.ipa "$WORK/Payload"

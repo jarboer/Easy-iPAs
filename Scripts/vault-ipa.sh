@@ -12,14 +12,20 @@
 # notifications, and Finder opens to the .ipa's folder once completed.
 #
 #
-# From Terminal:  Scripts/vault-ipa.sh ["App Name"]   (defaults to "Easy iPAs")
+# From Terminal:  Scripts/vault-ipa.sh ["App Name"]   (defaults to APP_NAME below)
 #
 # It builds the same way as Scripts/airdrop-ipa.sh (Release, signing off), in
 # its own build folder so it never touches Xcode's normal build.
 
 set -uo pipefail
 
-APP_NAME="${1:-Easy iPAs}"
+# This project's settings. Scripts/copy-ipa-schemes.sh rewrites these lines
+# when it copies the scripts into another project.
+PROJECT="Easy iPAs.xcodeproj"   # path from the repo root
+SCHEME="Easy iPAs"
+APP_NAME="Easy iPAs"            # the built .app's name, without ".app"
+
+APP_NAME="${1:-$APP_NAME}"
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="$HOME/Library/Developer/Xcode/DerivedData/${APP_NAME// /_}-Vault"
@@ -73,8 +79,8 @@ echo "▶︎ Building $NAME with $(xcodebuild -version | head -1)"
 notify "Building the iPhone app… (about a minute)"
 
 xcodebuild build \
-    -project "Easy iPAs.xcodeproj" \
-    -scheme "Easy iPAs" \
+    -project "$PROJECT" \
+    -scheme "$SCHEME" \
     -configuration Release \
     -destination 'generic/platform=iOS' \
     -derivedDataPath "$WORK/DerivedData" \
