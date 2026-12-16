@@ -343,7 +343,7 @@ Then try each scheme from Xcode with ⌘B.
 
 ## Troubleshooting
 
-### Nothing seems to happen after ⌘B.
+### Nothing seems to happen after Building
 
 The script runs in the background and reports through notifications. Check that notifications from Script
 Editor or osascript are allowed, and read the log in `~/Library/Logs/<App>-AirDrop.log` or `<App>-Vault.log`.
@@ -359,12 +359,12 @@ See [Setting up the vault folder](#setting-up-the-vault-folder).
 
 ### "\<drive name\> isn't plugged in."
 
-The drive in `VAULT_IPA_DIR` isn't mounted.
+The drive set by `VAULT_IPA_DIR` isn't mounted currently. Mount it to continue.
 
-### The AirDrop window doesn't open.
+### The AirDrop window doesn't open
 
 The `.zip` is selected in Finder instead. Right-click it and choose Share › AirDrop.
 
-### AirDrop or the vault save starts while you're using previews.
+### AirDrop or the vault save starts while you're using previews
 
 An IPA scheme is selected. Switch to the app's normal scheme while you work with previews.
